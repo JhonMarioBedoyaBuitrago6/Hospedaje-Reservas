@@ -108,6 +108,54 @@ def consultar_disponibilidad():
         print(f"{numero:<6}{formato_dinero(tarifas[numero]):<16}{estado}")
 
 
+def registrar_reserva():
+    """2 y 3. Registrar una reserva y calcular el total."""
+    print("\n--- REGISTRAR RESERVA ---")
+    huesped = leer_texto("Nombre del huésped: ")
+    habitacion = leer_entero("Número de habitación (1-8): ", 1, 8)
+
+    if habitacion in reservas:
+        print(f"  Error: la habitación {habitacion} está ocupada.")
+        return
+
+    noches = leer_entero("Número de noches: ", 1)
+    cargo = leer_decimal("Cargo adicional por noche (0 si no hay): ", 0)
+
+    subtotal, descuento, total = calcular_total(habitacion, noches, cargo)
+    reservas[habitacion] = {
+        "huesped": huesped,
+        "noches": noches,
+        "cargo": cargo,
+        "subtotal": subtotal,
+        "descuento": descuento,
+        "total": total,
+    }
+
+    print("\n  Reserva registrada con éxito:")
+    mostrar_reserva(habitacion, reservas[habitacion])
+
+
+def consultar_reservas():
+    """4a. Mostrar todas las reservas activas."""
+    print("\n--- RESERVAS ACTIVAS ---")
+    if not reservas:
+        print("  No hay reservas registradas.")
+        return
+    for numero in sorted(reservas):
+        mostrar_reserva(numero, reservas[numero])
+        print()
+
+
+def buscar_por_habitacion():
+    """4b. Buscar la reserva de una habitación."""
+    print("\n--- BUSCAR POR HABITACIÓN ---")
+    habitacion = leer_entero("Número de habitación (1-8): ", 1, 8)
+    if habitacion in reservas:
+        mostrar_reserva(habitacion, reservas[habitacion])
+    else:
+        print(f"  La habitación {habitacion} está libre (sin reserva).")
+
+
 # ---------------------------------------------------------------
 # MENÚ PRINCIPAL
 # ---------------------------------------------------------------
@@ -116,6 +164,9 @@ def mostrar_menu():
     print("   HOSPEDAJE - RESERVAS")
     print("==============================")
     print("1. Consultar disponibilidad y tarifas")
+    print("2. Registrar reserva")
+    print("3. Consultar todas las reservas")
+    print("4. Buscar reserva por habitación")
     print("8. Salir")
 
 
@@ -126,8 +177,17 @@ def main():
 
         if opcion == 1:
             consultar_disponibilidad()
+        elif opcion == 2:
+            registrar_reserva()
+        elif opcion == 3:
+            consultar_reservas()
+        elif opcion == 4:
+            buscar_por_habitacion()
         elif opcion == 8:
             print("\nGracias por usar el sistema. ¡Hasta pronto!")
             break
         else:
             print("  Opción no válida.")
+
+
+main()
