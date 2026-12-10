@@ -1,11 +1,11 @@
-"""
+
 Sistema de reservas de un hospedaje de ocho habitaciones.
 
 - Habitaciones 1 a 4: $90.000 por noche
 - Habitaciones 5 a 8: $140.000 por noche
 - Descuento del 10 % para reservas de 5 noches o más
 - Un solo periodo: una habitación solo puede tener una reserva activa
-"""
+
 
 # ---------------------------------------------------------------
 # DATOS
@@ -156,6 +156,48 @@ def buscar_por_habitacion():
         print(f"  La habitación {habitacion} está libre (sin reserva).")
 
 
+def modificar_huesped():
+    """5. Cambiar el nombre del huésped mostrando antes y después."""
+    print("\n--- MODIFICAR NOMBRE DEL HUÉSPED ---")
+    habitacion = leer_entero("Número de habitación (1-8): ", 1, 8)
+    if habitacion not in reservas:
+        print(f"  Error: la habitación {habitacion} no tiene reserva.")
+        return
+
+    antes = reservas[habitacion]["huesped"]
+    nuevo = leer_texto("Nuevo nombre del huésped: ")
+    reservas[habitacion]["huesped"] = nuevo
+
+    print(f"  ANTES:   {antes}")
+    print(f"  DESPUÉS: {nuevo}")
+
+
+def cancelar_reserva():
+    """6. Cancelar una reserva y liberar la habitación."""
+    print("\n--- CANCELAR RESERVA ---")
+    habitacion = leer_entero("Número de habitación (1-8): ", 1, 8)
+    if habitacion not in reservas:
+        print(f"  Error: no existe una reserva en la habitación {habitacion}.")
+        return
+
+    huesped = reservas[habitacion]["huesped"]
+    print(f"  ANTES:   Habitación {habitacion} - Ocupada por {huesped}")
+    del reservas[habitacion]
+    print(f"  DESPUÉS: Habitación {habitacion} - Libre")
+
+
+def mostrar_resumen():
+    """7. Resumen: reservas activas, habitaciones libres y valor total."""
+    print("\n--- RESUMEN ---")
+    activas = len(reservas)
+    libres = len(tarifas) - activas
+    valor_total = sum(r["total"] for r in reservas.values())
+
+    print(f"  Reservas activas:     {activas}")
+    print(f"  Habitaciones libres:  {libres}")
+    print(f"  Valor total vigente:  {formato_dinero(valor_total)}")
+
+
 # ---------------------------------------------------------------
 # MENÚ PRINCIPAL
 # ---------------------------------------------------------------
@@ -167,6 +209,9 @@ def mostrar_menu():
     print("2. Registrar reserva")
     print("3. Consultar todas las reservas")
     print("4. Buscar reserva por habitación")
+    print("5. Modificar nombre del huésped")
+    print("6. Cancelar reserva")
+    print("7. Ver resumen")
     print("8. Salir")
 
 
@@ -183,11 +228,17 @@ def main():
             consultar_reservas()
         elif opcion == 4:
             buscar_por_habitacion()
+        elif opcion == 5:
+            modificar_huesped()
+        elif opcion == 6:
+            cancelar_reserva()
+        elif opcion == 7:
+            mostrar_resumen()
         elif opcion == 8:
             print("\nGracias por usar el sistema. ¡Hasta pronto!")
             break
         else:
-            print("  Opción no válida.")
+            print("  Opción no válida. Elija un número del 1 al 8.")
 
 
 main()
